@@ -1,0 +1,20 @@
+{
+  "name": "moderntech-hr-portal",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "ModernTech HR portal converted to a Node.js, Express and MySQL full-stack application.",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "nodemon server/server.js",
+    "check": "node --check server/server.js && node --check server/db.js && node --check server/routes/employees.js && node --check server/routes/attendance.js && node --check server/routes/leave.js && node --check server/routes/payroll.js && node --check server/routes/reviews.js && node --check server/routes/dashboard.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

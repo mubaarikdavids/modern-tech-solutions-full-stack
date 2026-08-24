@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModernTech | Performance Ratings</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/performance-ratings.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div style="margin-bottom:1.5rem;margin-top:.5rem;padding:0 .25rem;display:flex;align-items:center;">
+      <img src="images/logo-image.png" alt="ModernTech Logo" style="margin-right:.5rem;max-width:100%;height:42px;width:auto;object-fit:contain;">
+      <div><h5 style="font-weight:bold;margin-bottom:0;color:white;letter-spacing:.5px;line-height:1.2;font-size:1.25rem;margin-top:0;">ModernTech</h5><small style="color:#94A3B8;font-size:.75rem;">HR Central Portal</small></div>
+    </div>
+    <hr style="border-color:rgba(148,163,184,.12);margin-top:0;margin-bottom:1rem;">
+    <nav class="emp-sidebar-nav" style="margin-bottom:1.5rem;">
+      <button class="emp-nav-item" onclick="location.href='dashboard.html'"><i class="fa-solid fa-chart-pie" style="margin-right:.5rem;"></i>Dashboard</button>
+      <button class="emp-nav-item" onclick="location.href='attendance.html'"><i class="fa-solid fa-calendar-check" style="margin-right:.5rem;"></i>Attendance</button>
+      <button class="emp-nav-item" onclick="location.href='employees.html'"><i class="fa-solid fa-users" style="margin-right:.5rem;"></i>Employees</button>
+      <button class="emp-nav-item" onclick="location.href='payroll.html'"><i class="fa-solid fa-wallet" style="margin-right:.5rem;"></i>Payslips</button>
+      <button class="emp-nav-item active" onclick="location.href='performance-ratings.html'"><i class="fa-solid fa-star" style="margin-right:.5rem;"></i>Performance Ratings</button>
+    </nav>
+    <div class="sidebar-card"><p class="small-label">Performance</p><strong>Rate consistently</strong><p>Use a 1.0–5.0 score with clear written feedback.</p></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar"><div><p class="eyebrow">People development</p><h1>Performance Ratings</h1></div></header>
+    <div id="ratingNotice" class="rating-notice"></div>
+    <section class="ratings-summary">
+      <article class="card stat-card"><p class="small-label">Average rating</p><h3 id="summaryAverage">—</h3><span class="positive">Across all saved reviews</span></article>
+      <article class="card stat-card"><p class="small-label">Total reviews</p><h3 id="summaryReviews">—</h3><span class="neutral">Stored in MySQL</span></article>
+      <article class="card stat-card"><p class="small-label">Top performer</p><h3 class="leader-name" id="summaryLeader">—</h3><span class="positive" id="summaryLeaderScore">No ratings yet</span></article>
+      <article class="card stat-card"><p class="small-label">Employees rated</p><h3 id="summaryRatedEmployees">—</h3><span class="neutral">Unique employees reviewed</span></article>
+    </section>
+
+    <section class="rating-layout">
+      <article class="rating-form-card">
+        <p class="small-label">Create or update</p><h3 id="ratingFormTitle">Rate an employee</h3>
+        <form id="ratingForm" class="rating-form">
+          <input type="hidden" id="reviewId">
+          <label>Employee<select id="ratingEmployee" required><option value="">Loading employees…</option></select></label>
+          <label>Rating<input id="ratingScore" type="number" min="1" max="5" step="0.1" value="4.0" required><span class="score-help">Choose a score from 1.0 to 5.0.</span></label>
+          <label>Performance feedback<textarea id="ratingFeedback" maxlength="5000" placeholder="Add clear, useful performance feedback…" required></textarea></label>
+          <div class="form-actions"><button class="save-rating" id="saveRatingBtn" type="submit">Save rating</button><button class="cancel-rating" id="cancelRatingBtn" type="button" style="display:none;">Cancel edit</button></div>
+        </form>
+      </article>
+
+      <article class="ratings-card">
+        <div class="card-head"><div><p class="small-label">Saved reviews</p><h3>Employee performance history</h3></div></div>
+        <div id="ratingList" class="rating-list"><p class="rating-empty">Loading performance ratings…</p></div>
+      </article>
+    </section>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/performance-ratings.js"></script>
+</body>
+</html>

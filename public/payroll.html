@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModernTech | Payroll</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <div class="overlay" id="overlay"></div>
+  <div class="dashboard-shell">
+    <aside class="sidebar" id="sidebar">
+      <button class="close-sidebar" id="closeSidebar">✕</button>
+      <div style="margin-bottom:1.5rem;margin-top:.5rem;padding:0 .25rem;display:flex;align-items:center;">
+        <img src="images/logo-image.png" alt="ModernTech Logo" style="margin-right:.5rem;max-width:100%;height:42px;width:auto;object-fit:contain;">
+        <div><h5 style="font-weight:bold;margin-bottom:0;color:white;letter-spacing:.5px;line-height:1.2;font-size:1.25rem;margin-top:0;">ModernTech</h5><small style="color:#94A3B8;font-size:.75rem;">HR Central Portal</small></div>
+      </div>
+      <hr style="border-color:rgba(148,163,184,.12);margin-top:0;margin-bottom:1rem;">
+      <nav class="emp-sidebar-nav" style="margin-bottom:1.5rem;">
+        <button class="emp-nav-item" onclick="location.href='dashboard.html'"><i class="fa-solid fa-chart-pie" style="margin-right:.5rem;"></i>Dashboard</button>
+        <button class="emp-nav-item" onclick="location.href='attendance.html'"><i class="fa-solid fa-calendar-check" style="margin-right:.5rem;"></i>Attendance</button>
+        <button class="emp-nav-item" onclick="location.href='employees.html'"><i class="fa-solid fa-users" style="margin-right:.5rem;"></i>Employees</button>
+        <button class="emp-nav-item active" onclick="location.href='payroll.html'"><i class="fa-solid fa-wallet" style="margin-right:.5rem;"></i>Payslips</button>
+        <button class="emp-nav-item" onclick="location.href='performance-ratings.html'"><i class="fa-solid fa-star" style="margin-right:.5rem;"></i>Performance Ratings</button>
+      </nav>
+      <div class="sidebar-note"><h3>Automated payroll</h3><p>Attendance, deductions, and payslips are coordinated from live payroll records in MySQL.</p></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="dashboard-header">
+        <div><p class="eyebrow">Payroll operations</p><h1>ModernTech payroll automation</h1><p class="dashboard-copy">Track employee payroll, attendance status, and generate digital payslips automatically.</p></div>
+        <button class="primary-button" id="downloadAll">Download payroll summary</button>
+      </header>
+      <section class="summary-grid">
+        <article class="summary-card"><span>Total payroll</span><strong id="totalPayroll">R0.00</strong></article>
+        <article class="summary-card"><span>Average salary</span><strong id="averageSalary">R0.00</strong></article>
+        <article class="summary-card"><span>Total leave deductions</span><strong id="totalLeaves">0 days</strong></article>
+      </section>
+      <section class="content-grid">
+        <article class="table-card">
+          <div class="card-header"><div><h2>Payroll roster</h2><p>Calculated from live payroll and employee records.</p></div><span class="badge">Live DB</span></div>
+          <div class="table-wrap"><table class="payroll-table"><thead><tr><th>Employee</th><th>Hours</th><th>Leaves</th><th>Gross</th><th>Deduction</th><th>Net pay</th><th>Actions</th></tr></thead><tbody id="payrollBody"><tr><td colspan="7" class="loading-row">Loading payroll from MySQL…</td></tr></tbody></table></div>
+        </article>
+        <article class="info-card">
+          <h2>How automation works</h2><p>Payroll values are loaded from the database and combined with employee salary data to generate downloadable payslips.</p>
+          <div class="rule-block"><p><strong>Gross salary</strong></p><pre>grossPay = employee.baseSalary</pre></div>
+          <div class="rule-block"><p><strong>Recorded deduction</strong></p><pre>deduction = grossPay - finalSalary</pre></div>
+          <div class="rule-block"><p><strong>Net salary</strong></p><pre>netPay = payroll.finalSalary</pre></div>
+          <button class="secondary-button" id="generateOne">Generate sample payslip</button>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/payroll.js"></script>
+</body>
+</html>

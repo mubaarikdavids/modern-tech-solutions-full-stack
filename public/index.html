@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ModernTech Solutions | Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .video-overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #09121f; z-index: 9999; }
+    .fullscreen-video { aspect-ratio: 16 / 9; width: 100%; height: auto; object-fit: cover; }
+    .login-error { display:none; margin-top: .75rem; color:#fca5a5; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div id="videoOverlay" class="video-overlay">
+    <video id="loginVideo" class="fullscreen-video" autoplay muted>
+      <source src="media/modern-tech-intro.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="page-shell">
+    <div class="login-card">
+      <div class="brand">
+        <span class="logo"><img src="images/logo-image.png" width="90" alt="ModernTech"></span>
+        <div><h1>ModernTech Solutions</h1><p>Secure access to your account</p></div>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Modtech" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Tech150" required>
+        <div class="form-row">
+          <label class="checkbox-label"><input type="checkbox" name="remember" checked> Remember me</label>
+          <a href="#" class="forgot-link" id="forgotLink">Forgot password?</a>
+        </div>
+        <button type="submit" class="primary-button" id="loginButton">Login</button>
+        <p id="loginError" class="login-error"></p>
+      </form>
+      <div class="signup-prompt">New here? <a href="#" id="createAccountLink">Create an account</a></div>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
